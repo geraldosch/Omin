@@ -37,7 +37,7 @@ Se o Windows exibir um aviso de driver, instale o driver USB do fabricante do ap
 
 Primeiro, no celular, abra **Opções do desenvolvedor** pelo atalho do app ou pelas configurações do sistema e ative **Depuração USB**. Conecte o cabo, desbloqueie o aparelho e aceite a janela **Permitir depuração USB?**. No Windows, execute `start-mirror.bat`; ele deve listar o aparelho com estado `device`.
 
-Com o receptor aguardando, toque em **Iniciar captura** no celular e confirme a permissão de captura de tela. Em até dois minutos, a janela **Omin USB Mirror** será aberta no Windows. Para encerrar, feche a janela de vídeo ou toque em **Parar captura** no app.
+Com o receptor aguardando, toque em **Iniciar captura** no celular e confirme a permissão de captura de tela. O receptor tolera o estado temporário `unauthorized` enquanto você aceita a chave RSA e aguarda até dois minutos pela captura. Em seguida, a janela **Omin USB Mirror** será aberta no Windows. Para encerrar, feche a janela de vídeo ou toque em **Parar captura** no app. A janela do `start-mirror.bat` permanece aberta ao final para mostrar a causa caso ocorra algum erro.
 
 Se houver vários celulares conectados, use:
 

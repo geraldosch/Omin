@@ -2,6 +2,8 @@ import pathlib
 import socket
 import sys
 import unittest
+from unittest.mock import patch
+
 
 
 WINDOWS_DIR = pathlib.Path(__file__).parents[2] / "packages" / "android-usb-mirror" / "windows"
@@ -15,9 +17,18 @@ from protocol import (  # noqa: E402
     iter_frames,
     read_header,
 )
+from receiver import choose_device  # noqa: E402
 
 
 class AndroidUsbMirrorProtocolTest(unittest.TestCase):
+    @patch("receiver.time.sleep", return_value=None)
+    @patch(
+        "receiver.list_devices",
+        side_effect=[[("R58M123", "unauthorized")], [("R58M123", "device")]],
+    )
+    def test_waits_for_rsa_authorization(self, _list_devices, _sleep):
+        self.assertEqual(choose_device("adb.exe", None, timeout_seconds=5), "R58M123")
+
     def test_reads_header_and_frame_from_fragmented_socket(self):
         left, right = socket.socketpair()
         try:
