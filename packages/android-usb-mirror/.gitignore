@@ -1,0 +1,6 @@
+windows/tools/
+android/.gradle/
+android/build/
+android/app/build/
+__pycache__/
+*.py[cod]
