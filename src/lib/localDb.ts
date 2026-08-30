@@ -167,6 +167,9 @@ export {
 
 export type { PricingSource, PricingSourceMap } from "./db/settings";
 
+export { getRootLayoutSettings } from "./db/rootLayoutSettings";
+export type { RootLayoutSettings } from "./db/rootLayoutSettings";
+
 export {
   getDatabaseSettings,
   getUserDatabaseSettings,
